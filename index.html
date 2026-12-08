@@ -104,6 +104,10 @@ body:after{width:min(36vw,290px);height:min(36vw,290px);left:-75px;bottom:24px;b
 } 
 
 /* お・ご prefix quiz */
+.prefix-quiz .quiz-reading{font-size:17px;font-weight:600;color:#b77d8d;min-height:24px;margin-bottom:7px}
+.prefix-quiz #prefixQuizWord{font-size:clamp(34px,8vw,48px);font-weight:850;line-height:1.25}
+.prefix-quiz .quiz-meaning{font-size:16px;font-weight:650;color:#805260;margin-top:10px;min-height:24px}
+
 .prefix-quiz .quiz-word{font-size:clamp(34px,8vw,48px);font-weight:850;text-align:center;padding:25px 12px;color:#754956;background:linear-gradient(145deg,#fffafd,#ffeaf0);border:2px solid #f3b9c9;border-radius:20px;margin:12px 0}
 .prefix-quiz .quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .prefix-quiz .quiz-options button{min-height:54px;background:#fff0f4;color:#a65370;border:1px solid #f2c6d3;font-size:15px}
@@ -141,7 +145,7 @@ body:after{width:min(36vw,290px);height:min(36vw,290px);left:-75px;bottom:24px;b
   <div class="row between"><h2>🎀 お・ご 구별 퀴즈</h2><span class="small">자료 기반 4지선다</span></div>
   <p class="small">단어에서 お・ご를 뗀 형태가 나와요. 알맞은 버튼을 골라 주세요!</p>
   <div class="quiz-meta"><span id="prefixQuizProgress">1 / 1</span><span id="prefixQuizScore">정답 0개</span></div>
-  <div class="quiz-word" id="prefixQuizWord">返事</div>
+  <div class="quiz-word"><div class="quiz-reading" id="prefixQuizReading"></div><div id="prefixQuizWord">返事</div><div class="quiz-meaning" id="prefixQuizMeaning"></div></div>
   <div class="quiz-options">
     <button type="button" data-prefix-answer="o">お를 붙인다</button>
     <button type="button" data-prefix-answer="go">ご를 붙인다</button>
@@ -159,6 +163,9 @@ body:after{width:min(36vw,290px);height:min(36vw,290px);left:-75px;bottom:24px;b
 
 /* お・ご quiz: examples transcribed from the user's lecture slides.
    "×" examples are classified as no prefix; ○ examples follow the slide's marking. */
+
+const prefixQuizGlossary = {"箸":"はし","湯":"ゆ","鍋":"なべ","手紙":"てがみ","名前":"なまえ","忙しい":"いそがしい","美しい":"うつくしい","帰り":"かえり","知らせ":"しらせ","許し":"ゆるし","勤め":"つとめ","答え":"こたえ","意見":"いけん","家族":"かぞく","協力":"きょうりょく","住所":"じゅうしょ","専門":"せんもん","理解":"りかい","運":"うん","宅":"たく","茶":"ちゃ","盆":"ぼん","肉":"にく","客":"きゃく","味噌":"みそ","ゆっくり":"ゆっくり","もっとも":"もっとも","ひいき":"ひいき","時間":"じかん","食事":"しょくじ","電話":"でんわ","弁当":"べんとう","風呂":"ふろ","料理":"りょうり","約束":"やくそく","返事":"へんじ","通知":"つうち","香典":"こうでん","ジュース":"ジュース","ソース":"ソース","ズボン":"ズボン","トイレ":"トイレ","ビール":"ビール","応接間":"おうせつま","大麦":"おおむぎ","じゃがいも":"じゃがいも","さつまいも":"さつまいも","ほうれんそう":"ほうれんそう","こうもり傘":"こうもりがさ","しょうちゅう":"しょうちゅう","いも":"いも","雨":"あめ","雪":"ゆき","霜":"しも","学校":"がっこう","駅":"えき","病院":"びょういん","県庁":"けんちょう","つら":"つら","にきび":"にきび","あばた":"あばた","くず":"くず","しみ":"しみ","顔":"かお","誤解":"ごかい","失敗":"しっぱい","成功":"せいこう","ねこ":"ねこ","ばら":"ばら","松":"まつ","カレー":"カレー","すきやき":"すきやき","うどん":"うどん","寿司":"すし","どなた":"どなた","芳名":"ほうめい","令嬢":"れいじょう","貴下":"きか","高見":"こうけん"};
+
 const prefixQuizItems = [
   ...["箸","湯","鍋","手紙","名前","忙しい","美しい","帰り","知らせ","許し","勤め","答え"].map(w=>({word:w,answer:"o",forms:["お"+w],note:"순수한 일본어(和語)는 원칙적으로 お를 붙입니다."})),
   ...["意見","家族","協力","住所","専門","理解","運"].map(w=>({word:w,answer:"go",forms:["ご"+w],note:"한자어(漢語)는 원칙적으로 ご를 붙입니다."})),
@@ -190,6 +197,9 @@ function prefixQuizShow(){
   const item=prefixQuizItems[prefixQuizQueue[prefixQuizPos]];
   prefixQuizLocked=false;
   document.getElementById("prefixQuizWord").textContent=item.word;
+  const gloss=prefixQuizGlossary[item.word]||[item.word,"뜻 확인 필요"];
+  document.getElementById("prefixQuizReading").textContent=gloss[0];
+  document.getElementById("prefixQuizMeaning").textContent=gloss[1];
   document.getElementById("prefixQuizProgress").textContent=(prefixQuizPos+1)+" / "+prefixQuizQueue.length;
   document.getElementById("prefixQuizScore").textContent="정답 "+prefixQuizScore+"개";
   document.getElementById("prefixQuizFeedback").textContent="";
